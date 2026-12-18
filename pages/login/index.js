@@ -1,3 +1,4 @@
+import NextLink from 'next/link';
 import { useRouter } from 'next/router';
 import React, { useState } from 'react';
 import { parse } from 'cookie';
@@ -9,7 +10,9 @@ import {
     FormControlLabel,
     IconButton,
     InputAdornment,
+    Link,
     Snackbar,
+    Stack,
     TextField,
 } from '@mui/material';
 import LoginIcon from '@mui/icons-material/Login';
@@ -59,6 +62,8 @@ const Login = () => {
 
         setLoading(true);
         try {
+            // NEXT_PUBLIC_API_URL = backend address, must end with "/" (see .env.example)
+            //   local: http://localhost:8080/  |  deployed: https://cv-builder-backend-1syk.onrender.com/
             const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}login`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -137,11 +142,21 @@ const Login = () => {
                 }}
             />
 
-            <FormControlLabel
-                control={<Checkbox size="small" defaultChecked />}
-                label="Keep me signed in"
-                sx={{ mb: 2 }}
-            />
+            <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 2 }}>
+                <FormControlLabel
+                    control={<Checkbox size="small" defaultChecked />}
+                    label="Keep me signed in"
+                />
+                <Link
+                    component={NextLink}
+                    href="/forgot-password"
+                    underline="hover"
+                    variant="body2"
+                    fontWeight={600}
+                >
+                    Forgot password?
+                </Link>
+            </Stack>
 
             <Button
                 type="submit"

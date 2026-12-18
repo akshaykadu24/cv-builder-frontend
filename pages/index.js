@@ -29,6 +29,8 @@ export async function getServerSideProps(context) {
   const cookies = parse(req.headers.cookie || '');
   const token = cookies.ResumeToken;
 
+  // NEXT_PUBLIC_API_URL = backend address, must end with "/" (see .env.example)
+  //   local: http://localhost:8080/  |  deployed: https://cv-builder-backend-1syk.onrender.com/
   const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}fetchUserResume`, {
     method: 'GET',
     headers: { Authorization: token },

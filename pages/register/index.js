@@ -64,6 +64,8 @@ const Register = () => {
 
         setLoading(true);
         try {
+            // NEXT_PUBLIC_API_URL = backend address, must end with "/" (see .env.example)
+            //   local: http://localhost:8080/  |  deployed: https://cv-builder-backend-1syk.onrender.com/
             const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}register`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },

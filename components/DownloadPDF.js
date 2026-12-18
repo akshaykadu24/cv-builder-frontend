@@ -29,6 +29,8 @@ const handleDownload = (component_id, resumeName) => {
                 return;
             }
 
+            // NEXT_PUBLIC_API_URL = backend address, must end with "/" (see .env.example)
+            //   local: http://localhost:8080/  |  deployed: https://cv-builder-backend-1syk.onrender.com/
             const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}razerPayment`, {
                 method: "POST",
                 headers: {
@@ -40,7 +42,7 @@ const handleDownload = (component_id, resumeName) => {
             const order = await res.json();
 
             const options = {
-                key: process.env.NEXT_PUBLIC_RAZORPAY_KEY, // your Razorpay public key
+                key: process.env.NEXT_PUBLIC_RAZORPAY_KEY, // Razorpay public key id = backend RAZORPAY_KEY_ID (test: rzp_test_..., live: rzp_live_...). See .env.example
                 amount: order.amount,
                 currency: "INR",
                 name: "Resume Builder",

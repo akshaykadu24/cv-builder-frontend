@@ -315,6 +315,8 @@ const ResumeForm = ({ formData, setFormData, formError, setFormError }) => {
 
                 const cookieToken = document?.cookie?.split('; ').find(row => row.startsWith('ResumeToken='));
                 const token = cookieToken?.split('=')[1];
+                // NEXT_PUBLIC_API_URL = backend address, must end with "/" (see .env.example)
+                //   local: http://localhost:8080/  |  deployed: https://cv-builder-backend-1syk.onrender.com/
                 const url = router.query?.rid
                     ? `${process.env.NEXT_PUBLIC_API_URL}updateResume/${router.query?.rid}`
                     : `${process.env.NEXT_PUBLIC_API_URL}createResume`;
